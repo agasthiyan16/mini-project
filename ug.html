@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UG Guidance</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Functional Navbar -->
+  <nav class="app-navbar">
+    <div class="nav-left">
+      <span class="logo-text">CareerGuide</span>
+      <span class="page-title">Undergraduate</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li onclick="showSection('explore')">Explore</li>
+      <li onclick="showSection('courses')">Course Suggestions</li>
+      <li onclick="showSection('internships')">Internships</li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="content-area">
+
+    <!-- Explore Section (DEFAULT) -->
+    <section id="explore" class="section">
+      <h2>Explore Career Scope</h2>
+      <p>
+        Understand career opportunities, higher studies, and industry paths
+        based on your undergraduate course.
+      </p>
+
+      <ul class="info-list">
+        <li>Core industry roles</li>
+        <li>Higher studies (M.Tech / MBA / MS)</li>
+        <li>Government & private sector scope</li>
+        <li>Skill-based career pathways</li>
+      </ul>
+    </section>
+
+    <!-- Course Suggestion Section -->
+    <section id="courses" class="section">
+      <h2>Interest-Based Course Exploration</h2>
+
+      <label>
+        <input type="checkbox" value="data"> Data
+      </label>
+      <label>
+        <input type="checkbox" value="software"> Software
+      </label>
+      <label>
+        <input type="checkbox" value="management"> Management
+      </label>
+      <label>
+        <input type="checkbox" value="design"> Design
+      </label>
+
+      <br><br>
+      <button onclick="suggestUGCourse()">Suggest Options</button>
+
+      <p id="ugCourseResult"></p>
+    </section>
+
+    <!-- Internship Section -->
+    <section id="internships" class="section">
+      <h2>Internship Guidance</h2>
+
+      <label>Select Year of Study</label>
+      <select id="year">
+        <option value="">-- Select --</option>
+        <option value="1">1st Year</option>
+        <option value="2">2nd Year</option>
+        <option value="3">3rd Year</option>
+        <option value="4">Final Year</option>
+      </select>
+
+      <br><br>
+      <button onclick="suggestInternship()">Show Internship Options</button>
+
+      <p id="internshipResult"></p>
+    </section>
+
+  </main>
+
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll(".section");
+      sections.forEach(sec => sec.style.display = "none");
+      document.getElementById(sectionId).style.display = "block";
+    }
+
+    // Default section
+    showSection("explore");
+
+    function suggestUGCourse() {
+      const checked = document.querySelectorAll("#courses input:checked");
+      const values = Array.from(checked).map(i => i.value);
+      const result = document.getElementById("ugCourseResult");
+
+      if (values.includes("data") && values.includes("software")) {
+        result.textContent = "Suggested Path: Data Science / Software Development";
+      } else if (values.includes("management")) {
+        result.textContent = "Suggested Path: MBA / Product Management";
+      } else if (values.includes("design")) {
+        result.textContent = "Suggested Path: UI/UX or Creative Design";
+      } else {
+        result.textContent = "Select interests to explore suitable career paths.";
+      }
+    }
+
+    function suggestInternship() {
+      const year = document.getElementById("year").value;
+      const result = document.getElementById("internshipResult");
+
+      if (year === "1") {
+        result.textContent = "Focus on basic skill-building and short online internships.";
+      } else if (year === "2") {
+        result.textContent = "Apply for foundational internships and government initiatives.";
+      } else if (year === "3") {
+        result.textContent = "Target domain-specific internships and live projects.";
+      } else if (year === "4") {
+        result.textContent = "Prepare for full-time roles and advanced internships.";
+      } else {
+        result.textContent = "Please select your year of study.";
+      }
+    }
+  </script>
+
+</body>
+</html>

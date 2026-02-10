@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Class 12 Guidance</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Functional Navigation Bar -->
+  <nav class="app-navbar">
+    <div class="nav-left">
+      <span class="logo-text">CareerGuide</span>
+      <span class="page-title">Class 12</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li onclick="showSection('explore')">Explore</li>
+      <li onclick="showSection('awareness')">Awareness</li>
+      <li onclick="showSection('eligibility')">Eligibility</li>
+      <li onclick="showSection('courses')">Course Suggestion</li>
+    </ul>
+  </nav>
+
+  <!-- Content Area -->
+  <main class="content-area">
+
+    <!-- Explore Section (DEFAULT) -->
+    <section id="explore" class="section">
+      <h2>Explore Courses After Class 12</h2>
+      <p>
+        Explore different streams, courses, and career opportunities available after completing Class 12.
+      </p>
+
+      <ul class="info-list">
+        <li>Engineering & Technology</li>
+        <li>Medical & Allied Sciences</li>
+        <li>Arts & Humanities</li>
+        <li>Commerce & Management</li>
+      </ul>
+    </section>
+
+    <!-- Awareness Section -->
+    <section id="awareness" class="section">
+      <h2>Class 12 Awareness</h2>
+      <ul class="info-list">
+        <li>Importance of Class 12 marks</li>
+        <li>Choosing the right stream</li>
+        <li>Understanding college tiers</li>
+        <li>Category-wise cut-off awareness</li>
+      </ul>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section id="eligibility" class="section">
+      <h2>Eligibility & Cut-off</h2>
+
+      <label>Enter Class 12 Percentage</label>
+      <input type="number" id="marks" placeholder="e.g. 85">
+
+      <button onclick="checkEligibility()">Check Eligibility</button>
+
+      <p id="eligibilityResult"></p>
+    </section>
+
+    <!-- Course Suggestion Section -->
+    <section id="courses" class="section">
+      <h2>Interest-Based Course Suggestion</h2>
+
+      <label>
+        <input type="checkbox" value="computer"> Computer
+      </label>
+      <label>
+        <input type="checkbox" value="technology"> Technology
+      </label>
+      <label>
+        <input type="checkbox" value="art"> Art
+      </label>
+      <label>
+        <input type="checkbox" value="civil"> Civil
+      </label>
+
+      <br><br>
+      <button onclick="suggestCourse()">Suggest Course</button>
+
+      <p id="courseResult"></p>
+    </section>
+
+  </main>
+
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll(".section");
+      sections.forEach(sec => sec.style.display = "none");
+      document.getElementById(sectionId).style.display = "block";
+    }
+
+    // Default section
+    showSection("explore");
+
+    function checkEligibility() {
+      const marks = document.getElementById("marks").value;
+      const result = document.getElementById("eligibilityResult");
+
+      if (marks >= 75) {
+        result.textContent = "Eligible for Engineering and related courses.";
+      } else if (marks >= 50) {
+        result.textContent = "Eligible for Arts, Commerce, and general degree courses.";
+      } else {
+        result.textContent = "Limited eligibility. Consider diploma or skill-based programs.";
+      }
+    }
+
+    function suggestCourse() {
+      const checked = document.querySelectorAll("#courses input:checked");
+      const values = Array.from(checked).map(i => i.value);
+      const result = document.getElementById("courseResult");
+
+      if (values.includes("computer") && values.includes("technology")) {
+        result.textContent = "Suggested Course: Computer Science / IT";
+      } else if (values.includes("art") && values.includes("civil")) {
+        result.textContent = "Suggested Course: Architecture";
+      } else {
+        result.textContent = "Please select suitable interests to get suggestions.";
+      }
+    }
+  </script>
+
+</body>
+</html>

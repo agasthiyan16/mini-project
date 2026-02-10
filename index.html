@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Guidance – Login</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-card">
+
+    <h1>Log in to continue your learning journey</h1>
+
+    <p class="intro-text">
+      A one-stop platform to explore courses, understand career paths, and plan your academic future.
+    </p>
+
+    <form id="loginForm">
+
+      <input 
+        type="text" 
+        id="email" 
+        placeholder="Gmail ID (optional)" 
+      >
+
+      <div class="or-text">OR</div>
+
+      <input 
+        type="text" 
+        id="mobile" 
+        placeholder="Mobile Number (optional)" 
+      >
+
+      <button type="submit">Continue</button>
+    </form>
+
+    <p id="error" class="error"></p>
+
+  </div>
+
+
+
+<p id="error" class="error"></p>
+
+<script>
+  const emailInput = document.getElementById("email");
+  const mobileInput = document.getElementById("mobile");
+  const error = document.getElementById("error");
+
+  emailInput.addEventListener("input", () => error.textContent = "");
+  mobileInput.addEventListener("input", () => error.textContent = "");
+
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+    const mobile = mobileInput.value.trim();
+
+    const emailPattern = /^(?:[^\s@]+@[^\s@]+\.[^\s@]{2,}|[0-9]+@hit\.edu\.in)$/;
+    const mobilePattern = /^[0-9]{10}$/;
+
+    // At least one field must be entered
+    if (email === "" && mobile === "") {
+      error.textContent = "Please enter Gmail ID or Mobile number.";
+      return;
+    }
+
+    // Validate entered fields
+    if (email !== "" && !emailPattern.test(email)) {
+      error.textContent = "Please enter a valid Gmail ID.";
+      return;
+    }
+
+    if (mobile !== "" && !mobilePattern.test(mobile)) {
+      error.textContent = "Please enter a valid 10-digit mobile number.";
+      return;
+    }
+
+    // Store whichever is provided
+    if (email !== "") localStorage.setItem("email", email);
+    if (mobile !== "") localStorage.setItem("mobile", mobile);
+
+    window.location.href = "level.html";
+  });
+</script>
+
+
+</body>
+</html>

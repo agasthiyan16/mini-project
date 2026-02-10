@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  margin: 0;
+  background-color: #f8fafc;
+}
+
+
+/* Card Style */
+.login-card {
+  width: 520px;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.20);
+  text-align: center;
+}
+.login-card-l{
+  width: 1020px;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.20);
+  text-align: center;
+}
+.login-card,
+.login-card-l {
+  margin: 80px auto;   /* centers horizontally + gives top space */
+}
+
+
+
+.login-card h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+.intro-text {
+  font-size: 15px;
+  color: #64748b;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+
+.login-card input {
+  width: 100%;
+  padding: 16px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.login-card input:focus {
+  border-color: #6d28d9;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: #6d28d9;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background-color: #5b21b6;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.or-text {
+  font-size: 12px;
+  color: #64748b;
+  margin: 8px 0 12px;
+}
+.level-options {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.level-card {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.level-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #1e293b;
+}
+
+.level-card p {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+
+.level-card:hover {
+  border-color: #6d28d9;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+/* App Navigation Bar */
+.app-navbar {
+  position: sticky;        /* stays at top */
+  top: 0;
+  left: 0;
+  width: 100%;             /* FULL WIDTH */
+  height: 64px;
+
+  background-color: #00b0a1;
+  color: #ffffff;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 60px;
+  box-sizing: border-box;
+
+  z-index: 1000;
+}
+
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+   font-size: 28px;
+}
+
+.page-title {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.nav-menu li:hover {
+  text-decoration: underline;
+}
+
+/* Content Area */
+.content-area {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+
+.section {
+  display: none;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+   font-size: 20px;
+}
+
+
+.section h2 {
+  margin-bottom: 16px;
+  color: #1e293b;
+}
+
+.info-list li {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+input[type="number"] {
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  padding: 10px 16px;
+  background-color: #6d28d9;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#courses label {
+  margin-right: 16px;
+  font-size: 14px;
+}
+
+#courseResult {
+  margin-top: 20px;
+  font-weight: 500;
+}

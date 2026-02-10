@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Education Level</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <div class="login-card-l">
+
+    <h1>Select Your Education Level</h1>
+
+    <p class="intro-text">
+      This helps us guide you with the right academic and career information.
+    </p>
+
+    <div class="level-options">
+
+      <div class="level-card" onclick="selectLevel('class12')">
+        <h3>Class 12</h3>
+        <p>Stream selection, cut-off awareness, and course exploration</p>
+      </div>
+
+      <div class="level-card" onclick="selectLevel('ug')">
+        <h3>Undergraduate (UG)</h3>
+        <p>Career scope, internships, and course exploration</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function selectLevel(level) {
+      localStorage.setItem("educationLevel", level);
+
+      if (level === "class12") {
+        window.location.href = "class12.html";
+      } else {
+        window.location.href = "ug.html";
+      }
+    }
+  </script>
+
+</body>
+</html>
